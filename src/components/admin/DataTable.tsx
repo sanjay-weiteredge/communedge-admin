@@ -11,7 +11,7 @@ import { Card } from "@/components/ui/card";
 
 interface Column<T> {
   header: string;
-  accessor: keyof T | ((row: T) => ReactNode);
+  accessor: keyof T | ((row: T, index: number) => ReactNode);
   className?: string;
 }
 
@@ -35,7 +35,7 @@ export function DataTable<T extends { id: string }>({ columns, data, onRowClick 
           </TableRow>
         </TableHeader>
         <TableBody>
-          {data.map((row) => (
+          {data.map((row, rowIndex) => (
             <TableRow
               key={row.id}
               className={onRowClick ? "cursor-pointer hover:bg-muted/30" : ""}
@@ -44,7 +44,7 @@ export function DataTable<T extends { id: string }>({ columns, data, onRowClick 
               {columns.map((col, i) => (
                 <TableCell key={i} className={col.className || ""}>
                   {typeof col.accessor === "function"
-                    ? col.accessor(row)
+                    ? col.accessor(row, rowIndex)
                     : String(row[col.accessor] ?? "")}
                 </TableCell>
               ))}

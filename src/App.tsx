@@ -15,32 +15,53 @@ import CarouselPage from "./pages/admin/CarouselPage";
 import TrendingPage from "./pages/admin/TrendingPage";
 import FeaturedPage from "./pages/admin/FeaturedPage";
 import UsersPage from "./pages/admin/UsersPage";
+import StartupsManagementPage from "./pages/admin/StartupsManagementPage";
+import FoundersPage from "./pages/admin/FoundersPage";
+import SubmissionsPage from "./pages/admin/SubmissionsPage";
+import PostsPage from "./pages/admin/PostsPage";
+import LoginPage from "./pages/admin/LoginPage";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import { AuthProvider } from "./contexts/AuthContext";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="industries" element={<IndustriesPage />} />
-            <Route path="vc-firms" element={<VCFirmsPage />} />
-            <Route path="mentors" element={<MentorsPage />} />
-            <Route path="services" element={<ServicesPage />} />
-            <Route path="carousel" element={<CarouselPage />} />
-            <Route path="trending" element={<TrendingPage />} />
-            <Route path="featured" element={<FeaturedPage />} />
-            <Route path="users" element={<UsersPage />} />
-          </Route>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/" element={<Index />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<AdminDashboard />} />
+              <Route path="industries" element={<IndustriesPage />} />
+              <Route path="vc-firms" element={<VCFirmsPage />} />
+              <Route path="mentors" element={<MentorsPage />} />
+              <Route path="services" element={<ServicesPage />} />
+              <Route path="carousel" element={<CarouselPage />} />
+              <Route path="trending" element={<TrendingPage />} />
+              <Route path="featured" element={<FeaturedPage />} />
+              <Route path="users" element={<UsersPage />} />
+              <Route path="startups" element={<StartupsManagementPage />} />
+              <Route path="founders" element={<FoundersPage />} />
+              <Route path="submissions" element={<SubmissionsPage />} />
+              <Route path="posts" element={<PostsPage />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 

@@ -12,7 +12,7 @@ export function AdminLayout() {
             <SidebarTrigger className="mr-4" />
             <h1 className="font-display font-semibold text-foreground">Admin Dashboard</h1>
           </header>
-          <main className="flex-1 p-6 overflow-auto bg-background">
+          <main className="flex-1 p-6 overflow-auto bg-background no-scrollbar">
             <Outlet />
           </main>
         </div>
