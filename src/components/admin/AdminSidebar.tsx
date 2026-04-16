@@ -13,6 +13,7 @@ import {
   CreditCard,
   ClipboardList,
   MessageSquare,
+  Layout,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -52,6 +53,7 @@ const contentItems = [
   { title: "Trending This Week", url: "/admin/trending", icon: TrendingUp },
   { title: "Featured This Week", url: "/admin/featured", icon: Star },
   { title: "Post Management", url: "/admin/posts", icon: MessageSquare },
+  { title: "Editorial & Blog", url: "/admin/blog", icon: Layout },
 ];
 
 const userItems = [
@@ -61,6 +63,7 @@ const userItems = [
 
 import { useQueryClient } from "@tanstack/react-query";
 import { adminService } from "@/services/adminService";
+import { blogService } from "@/services/blogService";
 
 interface SidebarSectionProps {
   label: string;
@@ -101,6 +104,8 @@ const SidebarSection = ({ label, items, collapsed }: SidebarSectionProps) => {
       queryClient.prefetchQuery({ queryKey: ["admin-trending-posts"], queryFn: adminService.getApprovedPosts });
     } else if (url.includes("featured")) {
       queryClient.prefetchQuery({ queryKey: ["admin-approved-startups"], queryFn: adminService.getApprovedStartups });
+    } else if (url.includes("blog")) {
+      queryClient.prefetchQuery({ queryKey: ["admin-blogs"], queryFn: blogService.getAllBlogs });
     }
   };
 

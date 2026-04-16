@@ -19,6 +19,7 @@ import StartupsManagementPage from "./pages/admin/StartupsManagementPage";
 import FoundersPage from "./pages/admin/FoundersPage";
 import SubmissionsPage from "./pages/admin/SubmissionsPage";
 import PostsPage from "./pages/admin/PostsPage";
+import BlogPage from "./pages/admin/Blog";
 import LoginPage from "./pages/admin/LoginPage";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import { AuthProvider } from "./contexts/AuthContext";
@@ -56,6 +57,7 @@ const App = () => (
               <Route path="founders" element={<FoundersPage />} />
               <Route path="submissions" element={<SubmissionsPage />} />
               <Route path="posts" element={<PostsPage />} />
+              <Route path="blog" element={<BlogPage />} />
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
